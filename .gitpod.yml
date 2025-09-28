@@ -1,0 +1,15 @@
+tasks:
+  - name: Setup XFCE + noVNC
+    init: |
+      sudo apt update -y
+      sudo apt install -y xfce4 xfce4-goodies x11vnc xvfb novnc websockify firefox dbus-x11
+    command: |
+      Xvfb :1 -screen 0 1024x768x16 &
+      export DISPLAY=:1
+      xfce4-session &
+      sleep 5
+      x11vnc -display :1 -nopw -forever -shared -bg
+      /usr/share/novnc/utils/launch.sh --vnc localhost:5900 --listen 6080
+ports:
+  - port: 6080
+    onOpen: open-preview
